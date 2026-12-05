@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiliate Earnings Planner – What Your Posting Pace Can Earn</title>
+<meta name="description" content="Free affiliate earnings planner for creators. Enter how many videos you can post and see what you'll likely earn, plus what it takes to hit your monthly goal.">
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --ink: #1d1d1b;
+    --muted: #6b6a66;
+    --line: #e4e1d8;
+    --accent: #1f6f5c;
+    --accent-soft: #e3f0ec;
+    --warn: #8a5a12;
+    --warn-soft: #f7eedc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header, main, footer { max-width: 560px; margin: 0 auto; padding: 0 18px; }
+  header { padding-top: 28px; }
+  .site { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.2; margin: 6px 0 8px; }
+  .lede { color: var(--muted); margin: 0 0 20px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .card h2 { font-size: 16px; margin: 0 0 4px; }
+  .step { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  label { display: block; font-weight: 600; font-size: 15px; margin: 14px 0 6px; }
+  .hint { font-weight: 400; color: var(--muted); font-size: 13px; }
+  .field { position: relative; }
+  .field span {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-size: 16px; pointer-events: none;
+  }
+  .field .pre { left: 12px; }
+  .field .post { right: 12px; }
+  input {
+    width: 100%;
+    font-size: 18px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fbfaf7;
+    color: var(--ink);
+  }
+  input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .has-pre input { padding-left: 28px; }
+  .has-post input { padding-right: 34px; }
+  .has-post.wide input { padding-right: 96px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .two label { margin-top: 14px; }
+  .big {
+    border-radius: 10px;
+    padding: 14px;
+    margin: 12px 0;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .big.short { background: var(--warn-soft); color: var(--warn); }
+  .big .label { font-size: 13px; font-weight: 600; }
+  .big .value { font-size: 32px; font-weight: 800; }
+  .big .sub { font-size: 14px; font-weight: 600; }
+  .row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 10px 0; border-top: 1px solid var(--line); gap: 12px;
+  }
+  .row .k { color: var(--muted); font-size: 15px; }
+  .row .v { font-weight: 700; font-size: 17px; text-align: right; }
+  .note { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+  .how h2 { font-size: 18px; margin: 0 0 8px; }
+  .how p, .how li { font-size: 15px; }
+  .how ul { padding-left: 20px; margin: 8px 0; }
+  .ad-slot {
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    padding: 24px 0;
+    margin-bottom: 16px;
+  }
+  footer { font-size: 12px; color: var(--muted); padding-bottom: 32px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="site"><a href="/" style="color:inherit;text-decoration:none">Creator Toolbox</a></div>
+  <h1>Affiliate Earnings Planner</h1>
+  <p class="lede">Start with how much you can actually post. See what that pace will likely earn, and what it would take to hit your goal.</p>
+</header>
+
+<main>
+  <section class="card" aria-label="Your pace">
+    <div class="step">Step 1</div>
+    <h2>Your realistic pace</h2>
+    <label for="perDay">Videos you can post per day</label>
+    <div class="field has-post wide"><span class="post">per day</span>
+      <input id="perDay" type="number" inputmode="decimal" min="0" step="0.5" value="2">
+    </div>
+
+    <div class="two">
+      <div>
+        <label for="pastSales">Sales last month</label>
+        <div class="field"><input id="pastSales" type="number" inputmode="numeric" min="0" step="1" value="20"></div>
+      </div>
+      <div>
+        <label for="pastVideos">Videos last month</label>
+        <div class="field"><input id="pastVideos" type="number" inputmode="numeric" min="0" step="1" value="40"></div>
+      </div>
+    </div>
+    <p class="note" id="avgNote"></p>
+  </section>
+
+  <section class="card" aria-label="The product">
+    <div class="step">Step 2</div>
+    <h2>The product</h2>
+    <label for="price">Product price</label>
+    <div class="field has-pre"><span class="pre">$</span>
+      <input id="price" type="number" inputmode="decimal" min="0" step="0.01" value="24.99">
+    </div>
+    <label for="rate">Commission rate</label>
+    <div class="field has-post"><span class="post">%</span>
+      <input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="15">
+    </div>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <div class="step">Step 3</div>
+    <h2>What that pace earns</h2>
+    <div class="big">
+      <div class="label">Likely earnings this month</div>
+      <div class="value" id="likely">$0</div>
+      <div class="sub" id="likelySub"></div>
+    </div>
+    <div class="row"><span class="k">You earn per sale</span><span class="v" id="perSale">–</span></div>
+    <div class="row"><span class="k">Videos this month</span><span class="v" id="videosMonth">–</span></div>
+    <div class="row"><span class="k">Expected sales this month</span><span class="v" id="salesMonth">–</span></div>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <div class="step">Step 4</div>
+    <h2>Closing the gap to your goal</h2>
+    <label for="goal">Monthly income goal</label>
+    <div class="field has-pre"><span class="pre">$</span>
+      <input id="goal" type="number" inputmode="decimal" min="0" step="1" value="200">
+    </div>
+    <div class="big" id="goalBox">
+      <div class="label" id="goalLabel"></div>
+      <div class="value" id="goalValue"></div>
+    </div>
+    <div id="levers">
+      <p class="note" style="margin-top:0">At your pace, you'd hit the goal if you made <strong>one</strong> of these changes:</p>
+      <div class="row"><span class="k">Earn this much per sale</span><span class="v" id="needPerSale">–</span></div>
+      <div class="row"><span class="k">…which means a product priced at</span><span class="v" id="needPrice">–</span></div>
+      <div class="row"><span class="k">Or sell this many per video</span><span class="v" id="needSpv">–</span></div>
+    </div>
+  </section>
+
+  <div class="ad-slot">Ad space</div>
+
+  <section class="card how">
+    <h2>How to read this</h2>
+    <ul>
+      <li><strong>Your pace comes first.</strong> Pick a number of videos you can keep up for a whole month, not your best week.</li>
+      <li><strong>Your average is real.</strong> Last month's sales divided by last month's videos. Find both in your shop's analytics.</li>
+      <li><strong>If you're short of your goal,</strong> don't add more videos. Look for a product that pays more per sale, or work on hooks that sell more per video.</li>
+    </ul>
+    <p class="note">Based on a 30-day month. Commission is figured on the product price before discounts, returns or taxes, so real payouts can come in lower. Past results don't guarantee future sales.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Free to use. No sign-up. Your numbers stay on your device.</p>
+</footer>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const money = (n) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+  const money0 = (n) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  const dec = (n, d) => n.toLocaleString("en-US", { maximumFractionDigits: d });
+  const num = (id) => {
+    const v = parseFloat($(id).value);
+    return Number.isFinite(v) && v >= 0 ? v : 0;
+  };
+  const inputs = ["perDay", "pastSales", "pastVideos", "price", "rate", "goal"];
+
+  function update() {
+    const perDay = num("perDay");
+    const pastSales = num("pastSales");
+    const pastVideos = num("pastVideos");
+    const price = num("price");
+    const rate = Math.min(num("rate"), 100);
+    const goal = num("goal");
+
+    const spv = pastVideos > 0 ? pastSales / pastVideos : 0;
+    $("avgNote").textContent = pastVideos > 0
+      ? "Your average: " + dec(spv, 2) + " sales per video"
+      : "Enter last month's videos to see your average";
+
+    const perSale = price * rate / 100;
+    const videosMonth = perDay * 30;
+    const salesMonth = videosMonth * spv;
+    const likely = salesMonth * perSale;
+
+    $("perSale").textContent = perSale > 0 ? money(perSale) : "–";
+    $("videosMonth").textContent = videosMonth > 0 ? dec(videosMonth, 0) : "–";
+    $("salesMonth").textContent = videosMonth > 0 && spv > 0 ? dec(salesMonth, 1) : "–";
+    $("likely").textContent = money0(likely);
+    $("likelySub").textContent = likely > 0 ? "About " + money(likely / 30) + " a day" : "";
+
+    const goalBox = $("goalBox");
+    const levers = $("levers");
+    if (goal <= 0) {
+      goalBox.style.display = "none";
+      levers.style.display = "none";
+      return;
+    }
+    goalBox.style.display = "";
+
+    if (likely >= goal) {
+      goalBox.className = "big";
+      $("goalLabel").textContent = "You're on track";
+      $("goalValue").textContent = money0(likely - goal) + " over";
+      levers.style.display = "none";
+      return;
+    }
+
+    goalBox.className = "big short";
+    $("goalLabel").textContent = "Short of your goal by";
+    $("goalValue").textContent = money0(goal - likely);
+
+    if (salesMonth > 0) {
+      levers.style.display = "";
+      const needPerSale = goal / salesMonth;
+      $("needPerSale").textContent = money(needPerSale);
+      $("needPrice").textContent = rate > 0 ? money(needPerSale / (rate / 100)) + " at " + dec(rate, 1) + "%" : "–";
+      $("needSpv").textContent = perSale > 0 && videosMonth > 0 ? dec(goal / perSale / videosMonth, 2) : "–";
+    } else {
+      levers.style.display = "none";
+    }
+  }
+
+  inputs.forEach(id => $(id).addEventListener("input", update));
+  update();
+</script>
+</body>
+</html>
